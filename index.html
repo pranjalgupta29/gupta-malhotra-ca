@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gupta & Malhotra | Chartered Accountants</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1B2B4B;
+    --navy-dark: #131f36;
+    --copper: #C06A2B;
+    --copper-light: #d4833f;
+    --cream: #FAF7F2;
+    --cream-dark: #F0EBE3;
+    --text-dark: #1B2B4B;
+    --text-body: #4A5568;
+    --text-light: #718096;
+    --border: #E2DDD5;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-body);
+    background: var(--cream);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow 0.3s;
+  }
+  .nav.scrolled { box-shadow: 0 2px 20px rgba(27,43,75,0.08); }
+  .nav-inner {
+    max-width: 1320px; margin: 0 auto;
+    padding: 0 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 16px;
+    text-decoration: none;
+  }
+  .nav-brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 500;
+    color: var(--navy); letter-spacing: -0.02em;
+  }
+  .nav-brand-name span { font-style: italic; color: var(--copper); }
+  .nav-brand-divider { width: 1px; height: 28px; background: var(--border); }
+  .nav-brand-sub {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--copper);
+  }
+  .nav-links { display: flex; align-items: center; gap: 36px; }
+  .nav-links a {
+    text-decoration: none; font-size: 14px; font-weight: 500;
+    color: var(--text-body); transition: color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--copper); }
+  .nav-cta {
+    background: var(--copper); color: var(--white) !important;
+    padding: 10px 24px;
+    font-size: 14px !important; font-weight: 600 !important;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--copper-light); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 140px 48px 80px;
+    max-width: 1320px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+    min-height: 90vh;
+  }
+  .hero-label {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--copper); margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 64px);
+    font-weight: 400; line-height: 1.15;
+    color: var(--navy); margin-bottom: 28px;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em { color: var(--copper); font-style: italic; }
+  .hero-sub {
+    font-size: 16px; line-height: 1.8;
+    color: var(--text-light); max-width: 520px; margin-bottom: 36px;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  /* All buttons: sharp rectangles */
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--navy); color: var(--white);
+    padding: 14px 28px;
+    font-size: 14px; font-weight: 600;
+    text-decoration: none; transition: all 0.2s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--navy-dark); transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--navy);
+    padding: 14px 28px;
+    font-size: 14px; font-weight: 600;
+    text-decoration: none;
+    border: 1.5px solid var(--border);
+    transition: all 0.2s; cursor: pointer;
+  }
+  .btn-outline:hover { border-color: var(--navy); }
+
+  .hero-visual { position: relative; }
+  .hero-img {
+    width: 100%; aspect-ratio: 4/5;
+    overflow: hidden; position: relative;
+    background: var(--navy);
+  }
+  .hero-img img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .hero-img-fill {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(170deg, transparent 20%, rgba(19,31,54,0.3) 60%),
+      repeating-linear-gradient(
+        90deg,
+        rgba(19,31,54,0.85) 0px, rgba(19,31,54,0.85) 40px,
+        rgba(27,43,75,0.7) 40px, rgba(27,43,75,0.7) 42px,
+        rgba(44,62,100,0.75) 42px, rgba(44,62,100,0.75) 90px,
+        rgba(27,43,75,0.7) 90px, rgba(27,43,75,0.7) 92px,
+        rgba(19,31,54,0.9) 92px, rgba(19,31,54,0.9) 120px,
+        rgba(27,43,75,0.7) 120px, rgba(27,43,75,0.7) 122px,
+        rgba(35,52,82,0.8) 122px, rgba(35,52,82,0.8) 180px,
+        rgba(27,43,75,0.7) 180px, rgba(27,43,75,0.7) 182px
+      ),
+      linear-gradient(180deg,
+        #2c3e64 0%, #1a2844 30%, #131f36 70%, #0e1729 100%
+      );
+  }
+  .hero-img-fill::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 35%;
+    background: linear-gradient(180deg, rgba(74,100,145,0.25) 0%, transparent 100%);
+  }
+  .hero-img-fill::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 20%;
+    background: linear-gradient(0deg, rgba(19,31,54,0.6) 0%, transparent 100%);
+  }
+  .hero-img-tag {
+    position: absolute; bottom: 30px; left: -20px;
+    background: var(--navy-dark); color: var(--white);
+    padding: 20px 28px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 18px; line-height: 1.5;
+    z-index: 2;
+  }
+
+  .section-divider {
+    height: 1px; background: var(--border);
+    max-width: 1320px; margin: 0 auto;
+  }
+
+  /* ── ABOUT ── */
+  .about { padding: 100px 48px; max-width: 1320px; margin: 0 auto; }
+  .about-top {
+    display: grid; grid-template-columns: 1fr 1.5fr;
+    gap: 80px; margin-bottom: 60px;
+  }
+  .section-label {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--copper); margin-bottom: 16px;
+    padding-left: 16px; border-left: 2px solid var(--copper);
+  }
+  .about-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 3.5vw, 44px);
+    font-weight: 400; color: var(--navy);
+    line-height: 1.2; letter-spacing: -0.02em;
+  }
+  .about-text { font-size: 16px; line-height: 1.9; color: var(--text-body); }
+  .about-text .drop-cap {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px; float: left; line-height: 1;
+    margin-right: 8px; color: var(--copper);
+    font-weight: 500; margin-top: 4px;
+  }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--border); padding-top: 40px;
+  }
+  .stat { padding: 0 24px; border-right: 1px solid var(--border); }
+  .stat:last-child { border-right: none; }
+  .stat:first-child { padding-left: 0; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 3vw, 48px);
+    font-weight: 400; color: var(--navy);
+    line-height: 1.1; margin-bottom: 4px;
+  }
+  .stat:last-child .stat-num { color: var(--copper); }
+  .stat-label {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--text-light);
+  }
+
+  /* ── SERVICES ── */
+  .services { padding: 100px 48px; max-width: 1320px; margin: 0 auto; }
+  .services-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 56px;
+  }
+  .services-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 3.5vw, 44px);
+    font-weight: 400; color: var(--navy);
+    line-height: 1.2; letter-spacing: -0.02em;
+  }
+  .section-link {
+    font-size: 14px; font-weight: 600;
+    color: var(--navy); text-decoration: none;
+    display: flex; align-items: center; gap: 4px;
+    transition: color 0.2s; white-space: nowrap;
+  }
+  .section-link:hover { color: var(--copper); }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--border);
+    overflow: hidden; background: var(--white);
+  }
+  .service-card {
+    padding: 36px 32px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.35s ease, color 0.35s ease;
+    position: relative;
+  }
+  .service-card:nth-child(3n) { border-right: none; }
+
+  /* Hover: dark navy background */
+  .service-card:hover { background: var(--navy); }
+  .service-card:hover .service-icon { color: var(--copper-light); }
+  .service-card:hover .service-name { color: var(--white); }
+  .service-card:hover .service-desc { color: rgba(255,255,255,0.7); }
+  .service-card:hover .service-link { color: var(--copper-light); }
+
+  .service-icon {
+    width: 40px; height: 40px; margin-bottom: 20px;
+    color: var(--copper);
+    display: flex; align-items: center; justify-content: center;
+    transition: color 0.35s;
+  }
+  .service-icon svg { width: 32px; height: 32px; }
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 500;
+    color: var(--navy); margin-bottom: 10px; line-height: 1.3;
+    transition: color 0.35s;
+  }
+  .service-desc {
+    font-size: 14px; line-height: 1.7;
+    color: var(--text-light); margin-bottom: 20px;
+    transition: color 0.35s;
+  }
+  .service-link {
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--copper); text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: gap 0.2s, color 0.35s;
+  }
+  .service-link:hover { gap: 10px; }
+
+  /* ── SECTORS ── */
+  .sectors { padding: 100px 48px; max-width: 1320px; margin: 0 auto; }
+  .sectors-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 48px;
+  }
+  .sectors-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 3.5vw, 44px);
+    font-weight: 400; color: var(--navy);
+    line-height: 1.2; letter-spacing: -0.02em;
+  }
+  .sectors-heading em { font-style: italic; color: var(--copper); }
+  .sectors-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .sector-card {
+    position: relative; overflow: hidden;
+    aspect-ratio: 3/4;
+    display: flex; align-items: flex-end;
+    cursor: default;
+    transition: transform 0.4s;
+  }
+  .sector-card:hover { transform: scale(1.02); }
+  .sector-card::before {
+    content: ''; position: absolute; inset: 0;
+    opacity: 0.12;
+    transition: opacity 0.4s;
+  }
+  .sector-card:hover::before { opacity: 0.18; }
+
+  /* Individual sector card backgrounds */
+  .sector-manufacturing {
+    background: linear-gradient(160deg, #2a3a5c 0%, #1a2540 40%, #0e1729 100%);
+  }
+  .sector-manufacturing::before {
+    background:
+      repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.03) 10px, rgba(255,255,255,0.03) 20px),
+      radial-gradient(circle at 30% 40%, rgba(192,106,43,0.15) 0%, transparent 50%);
+  }
+  .sector-realestate {
+    background: linear-gradient(160deg, #364a6e 0%, #1f3050 30%, #131f36 100%);
+  }
+  .sector-realestate::before {
+    background:
+      repeating-linear-gradient(
+        90deg,
+        transparent 0px, transparent 30px,
+        rgba(255,255,255,0.04) 30px, rgba(255,255,255,0.04) 32px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        transparent 0px, transparent 30px,
+        rgba(255,255,255,0.03) 30px, rgba(255,255,255,0.03) 32px
+      );
+    opacity: 0.5;
+  }
+  .sector-it {
+    background: linear-gradient(160deg, #1e3352 0%, #162844 40%, #0d1a2e 100%);
+  }
+  .sector-it::before {
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent 0px, transparent 4px,
+        rgba(100,180,255,0.04) 4px, rgba(100,180,255,0.04) 5px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent 0px, transparent 8px,
+        rgba(100,180,255,0.03) 8px, rgba(100,180,255,0.03) 9px
+      );
+    opacity: 0.8;
+  }
+  .sector-healthcare {
+    background: linear-gradient(160deg, #2d3d5a 0%, #1b2b48 40%, #101d33 100%);
+  }
+  .sector-healthcare::before {
+    background: radial-gradient(circle at 60% 50%, rgba(192,106,43,0.12) 0%, transparent 60%);
+    opacity: 0.6;
+  }
+
+  .sector-card-label {
+    position: relative; z-index: 2;
+    padding: 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 500;
+    color: var(--white); line-height: 1.3;
+  }
+
+  /* ── WHY CHOOSE US ── */
+  .why-us { background: var(--navy); padding: 100px 48px; }
+  .why-us-inner {
+    max-width: 1320px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: start;
+  }
+  .why-us-label {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--copper); margin-bottom: 20px;
+  }
+  .why-us-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 3.5vw, 44px);
+    font-weight: 400; color: var(--white);
+    line-height: 1.2; letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+  .why-us-sub {
+    font-size: 16px; line-height: 1.8;
+    color: rgba(255,255,255,0.55);
+  }
+  .why-us-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  }
+  .why-us-card { padding: 32px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .why-us-card:nth-child(odd) { border-right: 1px solid rgba(255,255,255,0.1); }
+  .why-us-card:nth-child(n+3) { border-bottom: none; }
+  .why-us-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 500;
+    color: var(--white); margin-bottom: 6px;
+  }
+  .why-us-card-bar {
+    width: 32px; height: 2px; background: var(--copper); margin-bottom: 14px;
+  }
+  .why-us-card-desc {
+    font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.55);
+  }
+
+  /* ── QUICK ACCESS ── */
+  .quick-access { padding: 100px 48px; max-width: 1320px; margin: 0 auto; }
+  .quick-access-header {
+    display: grid; grid-template-columns: 1.5fr 1fr;
+    gap: 48px; align-items: end; margin-bottom: 48px;
+  }
+  .quick-access-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 3.5vw, 44px);
+    font-weight: 400; color: var(--navy);
+    line-height: 1.2; letter-spacing: -0.02em;
+  }
+  .quick-access-sub {
+    font-size: 15px; line-height: 1.7; color: var(--text-light);
+  }
+  .portals-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--border); background: var(--white);
+  }
+  .portal-card {
+    padding: 28px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    transition: background 0.3s;
+    text-decoration: none;
+  }
+  .portal-card:nth-child(3n) { border-right: none; }
+  .portal-card:nth-child(n+4) { border-bottom: none; }
+  .portal-card:hover { background: var(--cream); }
+  .portal-card-top {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 12px;
+  }
+  .portal-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px; font-weight: 600; color: var(--copper);
+  }
+  .portal-arrow { color: var(--text-light); transition: color 0.2s; }
+  .portal-card:hover .portal-arrow { color: var(--copper); }
+  .portal-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 500;
+    color: var(--navy); margin-bottom: 4px;
+  }
+  .portal-sub { font-size: 13px; color: var(--text-light); }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--navy-dark);
+    padding: 80px 48px 32px;
+    color: rgba(255,255,255,0.5);
+  }
+  .footer-inner {
+    max-width: 1320px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 48px; padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-cta-label {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--copper); margin-bottom: 16px;
+  }
+  .footer-cta-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 2.5vw, 32px);
+    font-weight: 400; color: var(--white);
+    line-height: 1.3; margin-bottom: 28px;
+  }
+  .btn-copper {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--copper); color: var(--white);
+    padding: 14px 28px;
+    font-size: 14px; font-weight: 600;
+    text-decoration: none; transition: all 0.2s;
+    border: none; cursor: pointer;
+  }
+  .btn-copper:hover { background: var(--copper-light); transform: translateY(-1px); }
+
+  .footer-col-title {
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(255,255,255,0.7); margin-bottom: 20px;
+    text-decoration: underline; text-underline-offset: 4px;
+    text-decoration-color: rgba(255,255,255,0.2);
+  }
+  .footer-col a {
+    display: block; font-size: 14px;
+    color: rgba(255,255,255,0.45);
+    text-decoration: none; margin-bottom: 10px;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--copper); }
+
+  .footer-office-title {
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(255,255,255,0.7); margin-bottom: 20px;
+    text-decoration: underline; text-underline-offset: 4px;
+    text-decoration-color: rgba(255,255,255,0.2);
+  }
+  .footer-office-item {
+    display: flex; gap: 10px; align-items: flex-start; margin-bottom: 14px;
+  }
+  .footer-office-icon { color: var(--copper); flex-shrink: 0; margin-top: 2px; }
+  .footer-office-text {
+    font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.5;
+  }
+  .footer-bottom {
+    max-width: 1320px; margin: 0 auto;
+    padding-top: 24px;
+    display: flex; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.3);
+  }
+  .footer-bottom em {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 14px;
+    color: rgba(255,255,255,0.35);
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  .mobile-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+  .mobile-toggle span {
+    display: block; width: 24px; height: 2px;
+    background: var(--navy); margin: 5px 0; transition: 0.3s;
+  }
+
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; min-height: auto; padding-top: 120px; }
+    .hero-visual { max-width: 500px; }
+    .about-top { grid-template-columns: 1fr; gap: 32px; }
+    .stats { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .stat { border-right: none; padding: 16px 0; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .service-card:nth-child(2n) { border-right: none; }
+    .sectors-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-us-inner { grid-template-columns: 1fr; gap: 48px; }
+    .portals-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .quick-access-header { grid-template-columns: 1fr; gap: 16px; }
+  }
+
+  @media (max-width: 768px) {
+    .nav-inner { padding: 0 24px; }
+    .nav-links { display: none; }
+    .mobile-toggle { display: block; }
+    .hero, .about, .services, .sectors, .quick-access { padding-left: 24px; padding-right: 24px; }
+    .why-us { padding-left: 24px; padding-right: 24px; }
+    .hero h1 { font-size: 36px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .service-card { border-right: none !important; }
+    .sectors-grid { grid-template-columns: 1fr 1fr; }
+    .portals-grid { grid-template-columns: 1fr; }
+    .portal-card { border-right: none !important; }
+    .footer { padding: 48px 24px 24px; }
+    .footer-inner { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">
+      <div class="nav-brand-name">Gupta <span>&</span> Malhotra</div>
+      <div class="nav-brand-divider"></div>
+      <div class="nav-brand-sub">Chartered Accountants</div>
+    </a>
+    <div class="nav-links">
+      <a href="#" class="active">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#services">Services</a>
+      <a href="#sectors">Industries</a>
+      <a href="#portals">Downloads</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="nav-cta">Talk to a Partner</a>
+    </div>
+    <button class="mobile-toggle" onclick="document.querySelector('.nav-links').classList.toggle('show')">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-label">Chartered Accountants &middot; Yamunanagar</div>
+    <h1>Empowering your financial future with <em>integrity.</em></h1>
+    <p class="hero-sub">A practice built on technical depth and trusted counsel &mdash; serving founders, family businesses and growth-stage enterprises across audit, tax, advisory and litigation.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary">Explore Services <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="#contact" class="btn-outline">Talk to a Partner</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-img">
+      <div class="hero-img-fill"></div>
+      <div class="hero-img-tag"><em>est. trust,<br>since day one.</em></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ABOUT -->
+<section class="about fade-in" id="about">
+  <div class="about-top">
+    <div>
+      <div class="section-label">The Firm</div>
+      <h2 class="about-heading">An advisory house,<br>not a vendor.</h2>
+    </div>
+    <div class="about-text">
+      <span class="drop-cap">G</span>upta & Malhotra is a multidisciplinary chartered accountancy practice founded on the principle that great financial advice begins with deep listening. Our partners and managers bring decades of combined experience across statutory audit, direct & indirect taxation, corporate compliance, business valuations, restructuring and litigation. We work alongside founders, CFOs and boards as long-term stewards of their firm's financial integrity &mdash; not as transactional vendors.
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat fade-in"><div class="stat-num">350+</div><div class="stat-label">Clients Served</div></div>
+    <div class="stat fade-in"><div class="stat-num">18+</div><div class="stat-label">Industries Covered</div></div>
+    <div class="stat fade-in"><div class="stat-num">12+</div><div class="stat-label">Cities of Practice</div></div>
+    <div class="stat fade-in"><div class="stat-num">100%</div><div class="stat-label">Compliance Track</div></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SERVICES -->
+<section class="services fade-in" id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-label" style="margin-bottom:16px">What We Do</div>
+      <h2 class="services-heading">Practice areas, crafted with rigour.</h2>
+    </div>
+    <a href="#" class="section-link">View all services <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></a>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+      <div class="service-name">Audit & Assurance</div>
+      <div class="service-desc">Statutory, internal, tax and special purpose audits with uncompromising integrity.</div>
+      <a href="#" class="service-link">Learn More &rarr;</a>
+    </div>
+    <div class="service-card" style="grid-column: span 2;">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+      <div class="service-name">Direct & Indirect Tax</div>
+      <div class="service-desc">End-to-end tax advisory, compliance and representation across IT, GST and Customs.</div>
+      <a href="#" class="service-link">Learn More &rarr;</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+      <div class="service-name">Corporate Compliance</div>
+      <div class="service-desc">Secretarial, ROC and FEMA compliance for private, public and listed companies.</div>
+      <a href="#" class="service-link">Learn More &rarr;</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <div class="service-name">Business Advisory</div>
+      <div class="service-desc">Strategic finance, valuations and due diligence to power confident decisions.</div>
+      <a href="#" class="service-link">Learn More &rarr;</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+      <div class="service-name">Startup & MSME</div>
+      <div class="service-desc">Incubator-grade support for new ventures and growth-stage MSMEs.</div>
+      <a href="#" class="service-link">Learn More &rarr;</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg></div>
+      <div class="service-name">Litigation Support</div>
+      <div class="service-desc">Robust representation before tax authorities, tribunals and appellate forums.</div>
+      <a href="#" class="service-link">Learn More &rarr;</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+      <div class="service-name">Trusts, NGO & Charitable Organisations</div>
+      <div class="service-desc">Lifecycle compliance for charitable trusts, societies and Section 8 companies.</div>
+      <a href="#" class="service-link">Learn More &rarr;</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>
+      <div class="service-name">Book Keeping</div>
+      <div class="service-desc">Cloud-led books, monthly closings and management reports your CFO can act on.</div>
+      <a href="#" class="service-link">Learn More &rarr;</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <div class="service-name">Corporate Consultancy</div>
+      <div class="service-desc">Strategic counsel on entity structuring, governance and shareholder agreements.</div>
+      <a href="#" class="service-link">Learn More &rarr;</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+      <div class="service-name">FEMA</div>
+      <div class="service-desc">Inbound, outbound and ODI compliance under Foreign Exchange Management Act.</div>
+      <a href="#" class="service-link">Learn More &rarr;</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div>
+      <div class="service-name">GST Appeals & Assessments</div>
+      <div class="service-desc">End-to-end representation in GST audits, scrutiny, assessments and appeals.</div>
+      <a href="#" class="service-link">Learn More &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- SECTORS -->
+<section class="sectors fade-in" id="sectors">
+  <div class="sectors-header">
+    <div>
+      <div class="section-label" style="margin-bottom:16px">Sectors We Serve</div>
+      <h2 class="sectors-heading">Industry-fluent counsel across <em>18+</em> sectors.</h2>
+    </div>
+    <a href="#" class="section-link">All Industries &rarr;</a>
+  </div>
+  <div class="sectors-grid">
+    <div class="sector-card sector-manufacturing">
+      <div class="sector-card-label">Manufacturing</div>
+    </div>
+    <div class="sector-card sector-realestate">
+      <div class="sector-card-label">Real Estate &<br>Construction</div>
+    </div>
+    <div class="sector-card sector-it">
+      <div class="sector-card-label">Information Technology</div>
+    </div>
+    <div class="sector-card sector-healthcare">
+      <div class="sector-card-label">Healthcare &<br>Pharma</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-us fade-in">
+  <div class="why-us-inner">
+    <div>
+      <div class="why-us-label">Why Choose Us</div>
+      <h2 class="why-us-heading">Old-fashioned diligence,<br>modern execution.</h2>
+      <p class="why-us-sub">We blend the technical conservatism of a senior practice with the responsiveness of a boutique firm &mdash; so you never have to choose between rigor and pace.</p>
+    </div>
+    <div class="why-us-grid">
+      <div class="why-us-card">
+        <div class="why-us-card-title">Integrity First</div>
+        <div class="why-us-card-bar"></div>
+        <div class="why-us-card-desc">Independent, unbiased advisory grounded in professional ethics.</div>
+      </div>
+      <div class="why-us-card">
+        <div class="why-us-card-title">Technically Deep</div>
+        <div class="why-us-card-bar"></div>
+        <div class="why-us-card-desc">Partners and managers active in litigation and policy practice.</div>
+      </div>
+      <div class="why-us-card">
+        <div class="why-us-card-title">Responsive</div>
+        <div class="why-us-card-bar"></div>
+        <div class="why-us-card-desc">Defined SLAs on routine compliance and emergency representation.</div>
+      </div>
+      <div class="why-us-card">
+        <div class="why-us-card-title">Builder's Mindset</div>
+        <div class="why-us-card-bar"></div>
+        <div class="why-us-card-desc">We obsess over founders, family businesses and growth-stage CFOs.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK ACCESS -->
+<section class="quick-access fade-in" id="portals">
+  <div class="quick-access-header">
+    <div>
+      <div class="section-label" style="margin-bottom:16px">Quick Access</div>
+      <h2 class="quick-access-heading">Government portals at your fingertips.</h2>
+    </div>
+    <p class="quick-access-sub">Direct, current links to the statutory portals our clients frequent most. Bookmark this page.</p>
+  </div>
+  <div class="portals-grid">
+    <a href="https://www.gst.gov.in" target="_blank" class="portal-card">
+      <div class="portal-card-top"><span class="portal-num">01</span><svg class="portal-arrow" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+      <div class="portal-name">GST Portal</div>
+      <div class="portal-sub">Goods & Services Tax</div>
+    </a>
+    <a href="https://www.incometax.gov.in" target="_blank" class="portal-card">
+      <div class="portal-card-top"><span class="portal-num">02</span><svg class="portal-arrow" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+      <div class="portal-name">Income Tax Portal</div>
+      <div class="portal-sub">e-Filing & Returns</div>
+    </a>
+    <a href="https://www.finmin.nic.in" target="_blank" class="portal-card">
+      <div class="portal-card-top"><span class="portal-num">03</span><svg class="portal-arrow" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+      <div class="portal-name">Ministry of Finance</div>
+      <div class="portal-sub">Government of India</div>
+    </a>
+    <a href="#" class="portal-card">
+      <div class="portal-card-top"><span class="portal-num">04</span><svg class="portal-arrow" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+      <div class="portal-name">CBDT</div>
+      <div class="portal-sub">Direct Taxes Board</div>
+    </a>
+    <a href="https://www.cbic.gov.in" target="_blank" class="portal-card">
+      <div class="portal-card-top"><span class="portal-num">05</span><svg class="portal-arrow" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+      <div class="portal-name">CBIC</div>
+      <div class="portal-sub">Indirect Taxes & Customs</div>
+    </a>
+    <a href="https://www.mca.gov.in" target="_blank" class="portal-card">
+      <div class="portal-card-top"><span class="portal-num">06</span><svg class="portal-arrow" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+      <div class="portal-name">MCA</div>
+      <div class="portal-sub">Ministry of Corporate Affairs</div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="contact">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-cta-label">Let's Talk</div>
+      <h3 class="footer-cta-heading">Speak directly with a Partner about your firm's next chapter.</h3>
+      <a href="#" class="btn-copper">Schedule a Consultation <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Explore</div>
+      <a href="#">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#services">Services</a>
+      <a href="#sectors">Industries</a>
+      <a href="#portals">Downloads</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Government Portals</div>
+      <a href="https://www.gst.gov.in" target="_blank">GST Portal &#8599;</a>
+      <a href="https://www.incometax.gov.in" target="_blank">Income Tax Portal &#8599;</a>
+      <a href="https://www.finmin.nic.in" target="_blank">Ministry of Finance &#8599;</a>
+      <a href="#" target="_blank">CBDT &#8599;</a>
+      <a href="https://www.cbic.gov.in" target="_blank">CBIC &#8599;</a>
+      <a href="https://www.mca.gov.in" target="_blank">MCA &#8599;</a>
+    </div>
+    <div>
+      <div class="footer-office-title">Corporate Office</div>
+      <div class="footer-office-item">
+        <svg class="footer-office-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div class="footer-office-text">#14, Raghunath Puri, Yamunanagar, Haryana - 135001</div>
+      </div>
+      <div class="footer-office-item">
+        <svg class="footer-office-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        <div class="footer-office-text">+91-9355570800<br>+91-9416025896</div>
+      </div>
+      <div class="footer-office-item">
+        <svg class="footer-office-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <div class="footer-office-text">info@gmca.in</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Gupta & Malhotra, Chartered Accountants. All rights reserved.</span>
+    <em>Empowering Your Financial Future with Integrity.</em>
+  </div>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20);
+  });
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
